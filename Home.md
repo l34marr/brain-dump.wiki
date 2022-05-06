@@ -52,3 +52,54 @@ Removing intermediate container b9981c3a7af7
 Successfully built 3854042442e8
 Successfully tagged node-docker:latest
 ```
+* [Fix npm WARN lockfileVersion]()
+```
+# docker build --tag node-docker .
+Sending build context to Docker daemon   13.3MB
+Step 1/7 : FROM node:16.8.0
+16.8.0: Pulling from library/node
+8f04e8168e38: Pull complete
+82e5f66f5d0e: Pull complete
+c1c8f1c77d66: Pull complete
+5095cab27771: Pull complete
+ea7fe362a971: Pull complete
+9000ed6ad541: Pull complete
+f64d13e9f3f2: Pull complete
+b36e0273922e: Pull complete
+48d4aea366a2: Pull complete
+Digest: sha256:ba82c1fd24e2b735ca0e980f1d227e48b2debb641315c3e9ad72d220a5a534e4
+Status: Downloaded newer image for node:16.8.0
+ ---> 5253bf937d3e
+Step 2/7 : WORKDIR /app
+ ---> Running in 9ff685332c4a
+Removing intermediate container 9ff685332c4a
+ ---> aa35f1f67cf1
+Step 3/7 : COPY package.json package.json
+ ---> 3c6eeb180926
+Step 4/7 : COPY package-lock.json package-lock.json
+ ---> e2aaf929d427
+Step 5/7 : RUN npm install
+ ---> Running in 752b76af1590
+
+added 118 packages, and audited 119 packages in 6s
+
+7 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm notice
+npm notice New major version of npm available! 7.21.0 -> 8.9.0
+npm notice Changelog: <https://github.com/npm/cli/releases/tag/v8.9.0>
+npm notice Run `npm install -g npm@8.9.0` to update!
+npm notice
+Removing intermediate container 752b76af1590
+ ---> 1006bb48f908
+Step 6/7 : COPY . .
+ ---> 0ea303d6c072
+Step 7/7 : CMD [ "node", "server.js" ]
+ ---> Running in 61689261f971
+Removing intermediate container 61689261f971
+ ---> 14c8d0e75b75
+Successfully built 14c8d0e75b75
+Successfully tagged node-docker:latest
+```
