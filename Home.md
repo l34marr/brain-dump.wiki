@@ -52,8 +52,11 @@ Removing intermediate container b9981c3a7af7
 Successfully built 3854042442e8
 Successfully tagged node-docker:latest
 ```
-* [Fix npm WARN lockfileVersion]()
+* [Fix npm WARN lockfileVersion](https://stackoverflow.com/questions/64813775/is-there-any-way-to-fix-package-lock-json-lockfileversion-so-npm-uses-a-specific)
 ```
+# vi Dockerfile
+FROM node:16.8.0
+
 # docker build --tag node-docker .
 Sending build context to Docker daemon   13.3MB
 Step 1/7 : FROM node:16.8.0
@@ -102,4 +105,7 @@ Removing intermediate container 61689261f971
  ---> 14c8d0e75b75
 Successfully built 14c8d0e75b75
 Successfully tagged node-docker:latest
+
+# npm --version
+7.21.0
 ```
